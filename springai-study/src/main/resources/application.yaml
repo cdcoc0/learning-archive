@@ -1,3 +1,17 @@
 spring:
   application:
     name: springai-study
+  ai:
+    openai:
+      chat:
+        base-url: https://integrate.api.nvidia.com/v1
+        api-key: ${NVIDIA_API_KEY}
+        model: nvidia/nemotron-3.5-lightning-30b-a3b
+    model:
+      audio:
+        speech: none
+        transcription: none
+      embedding: none
+      image: none
+      moderation: none
+      decision: none
