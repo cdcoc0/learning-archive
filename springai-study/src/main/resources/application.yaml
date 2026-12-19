@@ -15,3 +15,10 @@ spring:
       image: none
       moderation: none
       decision: none
+    google:
+      genai:
+        embedding:
+          api-key: ${GEMINI_API_KEY}
+          text:
+            model: gemini-embedding-001
+            task-type: semantic_similarity
