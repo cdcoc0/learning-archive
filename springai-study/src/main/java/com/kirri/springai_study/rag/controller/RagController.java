@@ -29,11 +29,11 @@ public class RagController {
             """;
 
     private final VectorStore vectorStore;
-    private final ChatClient chatClient;
+    private final ChatClient ragChatClient;
 
-    public RagController(VectorStore vectorStore, @Qualifier("ragChatClient") ChatClient chatClient) {
+    public RagController(VectorStore vectorStore, @Qualifier("ragChatClient") ChatClient ragChatClient) {
         this.vectorStore = vectorStore;
-        this.chatClient = chatClient;
+        this.ragChatClient = ragChatClient;
     }
 
     @PostMapping("/documents")
@@ -62,7 +62,7 @@ public class RagController {
     public Answer ask(@RequestParam("q") String question) {
         log.info("RAG question={}", question);
 
-        String answer = chatClient.prompt()
+        String answer = ragChatClient.prompt()
                 .user(question)
                 .call()
                 .content();

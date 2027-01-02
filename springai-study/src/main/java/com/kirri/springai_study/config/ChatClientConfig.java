@@ -1,4 +1,4 @@
-package com.kirri.springai_study.rag.config;
+package com.kirri.springai_study.config;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
@@ -6,9 +6,16 @@ import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 
 @Configuration
-public class RagConfig {
+public class ChatClientConfig {
+    @Bean
+    @Primary
+    public ChatClient chatClient(ChatClient.Builder builder) {
+        return builder.build();
+    }
+
     @Bean
     public ChatClient ragChatClient(ChatClient.Builder builder, VectorStore vectorStore) {
         var searchReauest = SearchRequest.builder()

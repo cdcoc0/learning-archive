@@ -1,5 +1,6 @@
 package com.kirri.springai_study.prompt.controller;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.Message;
@@ -16,11 +17,10 @@ import java.util.Map;
 
 @Slf4j
 @RestController
+@RequiredArgsConstructor
 public class PromptController {
     private final ChatClient chatClient;
     private final PromptTemplate userTemplate = new PromptTemplate("{topic}의 개념과 쓰임을 설명해 줘.");
-
-    public PromptController(ChatClient.Builder builder) {this.chatClient = builder.build();}
 
     @GetMapping(value = "/labs/prompt",  produces = MediaType.TEXT_PLAIN_VALUE)
     public String explain(@RequestParam(name = "topic", defaultValue = "Spring AI") String topic,

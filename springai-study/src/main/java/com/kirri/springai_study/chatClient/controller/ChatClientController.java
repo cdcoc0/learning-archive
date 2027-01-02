@@ -1,5 +1,6 @@
 package com.kirri.springai_study.chatClient.controller;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.http.MediaType;
@@ -10,9 +11,9 @@ import reactor.core.publisher.Flux;
 
 @Slf4j
 @RestController
+@RequiredArgsConstructor
 public class ChatClientController {
     private final ChatClient chatClient;
-    public ChatClientController(ChatClient.Builder builder) {this.chatClient = builder.build();}
 
     @GetMapping(value = "/labs/chat-client", produces = MediaType.TEXT_PLAIN_VALUE)
     public String call(@RequestParam(name = "message", defaultValue = "What is Spring AI? Answer in one sentence.")

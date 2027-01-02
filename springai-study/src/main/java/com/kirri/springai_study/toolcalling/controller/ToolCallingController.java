@@ -1,5 +1,6 @@
 package com.kirri.springai_study.toolcalling.controller;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.tool.annotation.Tool;
@@ -11,11 +12,10 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.UUID;
 
 @RestController
+@RequiredArgsConstructor
 public class ToolCallingController {
     private final ChatClient chatClient;
     private final OrderTools orderTools = new OrderTools();
-
-    public ToolCallingController(ChatClient.Builder builder) { this.chatClient = builder.build(); }
 
     @GetMapping("/labs/tool-calling")
     public String ask(@RequestParam("q") String question) {
