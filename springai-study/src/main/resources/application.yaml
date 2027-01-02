@@ -34,3 +34,11 @@ spring:
         dimensions: 768
         index-type: hnsw
         distance-type: cosine_distance
+    mcp:
+      client:
+        type: sync
+        streamable-http:
+          connections:
+            order-lab:
+              url: http://127.0.0.1:8081
+              endpoint: /mcp

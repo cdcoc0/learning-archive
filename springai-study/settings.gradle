@@ -1,1 +1,3 @@
 rootProject.name = 'springai-study'
+
+include 'mcp-server'
